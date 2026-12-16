@@ -32,18 +32,16 @@ export default function BookDemoPage() {
         {/* Clip wrapper: hides anything past its right edge */}
         <div className="overflow-hidden">
           <iframe
-            src="https://camcraigconsulting.method.ws/apps/Public.aspx#/1e4729fe-c52a-46d9-90e6-d86f8bca59d3/RkZzZFJYbHVOZHR4bTYwRFpHRTJ1Zy0t"
-            className={`
-              h-[100vh] border-none
-              ${loading ? "opacity-0" : "opacity-100"}
-              transition-opacity duration-500
-            `}
-            style={{
-              width: "calc(100% + 80px)",
-              maxWidth: "none",
-            }}
-            onLoad={() => setLoading(false)}
-          />
+  src="https://camcraigconsulting.method.ws/apps/Public.aspx#/1e4729fe-c52a-46d9-90e6-d86f8bca59d3/RkZzZFJYbHVOZHR4bTYwRFpHRTJ1Zy0t"
+  title="Book a demo"
+  className={`
+    block w-full md:w-[calc(100%+80px)] md:max-w-none
+    h-[100dvh] border-none
+    ${loading ? "opacity-0" : "opacity-100"}
+    transition-opacity duration-500
+  `}
+  onLoad={() => setLoading(false)}
+/>
         </div>
       </div>
 
