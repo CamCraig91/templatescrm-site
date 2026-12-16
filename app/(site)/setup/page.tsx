@@ -9,6 +9,7 @@ const WEB_TO_LEAD_URL = "https://camcraigconsulting.method.ws/apps/Public.aspx#/
 // Only loads the iframe once it scrolls into view. Embedded forms can grab focus when they
 // load, which scrolls the page down to them; waiting until they're on screen stops that.
 // The box keeps its full height while empty, so nothing shifts when the form appears.
+// On phones the box is nearly screen height with no border; from md up it's a 900px bordered box.
 function LazyIframe({ src, title }: { src: string; title: string }) {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const [show, setShow] = useState(false);
@@ -31,8 +32,8 @@ function LazyIframe({ src, title }: { src: string; title: string }) {
   }, []);
 
   return (
-    <div ref={boxRef} className="w-full h-[900px] rounded-xl border bg-gray-50">
-      {show && <iframe src={src} title={title} className="w-full h-full rounded-xl" />}
+    <div ref={boxRef} className="w-full h-[100svh] md:h-[900px] md:rounded-xl md:border bg-gray-50">
+      {show && <iframe src={src} title={title} className="block w-full h-full border-none md:rounded-xl" />}
     </div>
   );
 }
@@ -133,7 +134,8 @@ export default function SetupPage() {
              Complete an intake form so we know what you need! Already signed up? A demo is a quickest way to see if our software is the right fit for you. Have questions answered in real time by a real agent.
             </p>
 
-            <div className="border border-gray-200 rounded-2xl p-6 bg-white shadow-sm">
+            {/* -mx-6 cancels the page padding on phones so the form is full width */}
+            <div className="-mx-6 md:mx-0 md:border md:border-gray-200 md:rounded-2xl md:p-6 md:bg-white md:shadow-sm">
               <LazyIframe
                 src="https://MIurl.cc/RL5AMVlmI"
                 title="Book a demo"
@@ -260,13 +262,13 @@ export default function SetupPage() {
             </ul>
 
             {/* WEB TO LEAD FORM */}
-            <div className="border border-gray-200 rounded-2xl p-6 bg-white shadow-sm mb-4">
-              <h3 className="text-xl font-semibold mb-2">Tell us about your business</h3>
-              <p className="text-gray-600 mb-5">
+            <div className="-mx-6 md:mx-0 md:border md:border-gray-200 md:rounded-2xl md:p-6 md:bg-white md:shadow-sm mb-4">
+              <h3 className="text-xl font-semibold mb-2 px-6 md:px-0">Tell us about your business</h3>
+              <p className="text-gray-600 mb-5 px-6 md:px-0">
                 Don't know what you're after - or have more questions? Book a demo to speak with a real agent about all your questions. 
               </p>
               <LazyIframe src={WEB_TO_LEAD_URL} title="Sign up form" />
-              <p className="text-gray-500 text-sm mt-4">
+              <p className="text-gray-500 text-sm mt-4 px-6 md:px-0">
                 Form not loading?{" "}
                 <a
                   href={WEB_TO_LEAD_URL}
